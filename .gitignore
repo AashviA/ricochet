@@ -1,0 +1,13 @@
+# Build outputs
+build/
+*.exe
+*.o
+*.obj
+*.dll
+
+# Editor folders
+.vs/
+.vscode/
+
+# Downloaded third-party libraries
+libs/
