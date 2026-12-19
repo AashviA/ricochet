@@ -5,7 +5,7 @@
 int main(){
     const int screenWidth = 800;
     const int screenHeight = 450;
-    InitWindow(screenWidth, screenHeight, "raylib-cursor");
+    InitWindow(screenWidth, screenHeight, "ricochet");
     SetTargetFPS(60);   
     Cursor cursor;
     std::vector<Particle> Particles;
@@ -17,6 +17,11 @@ int main(){
             Particle p;
             Particles.push_back(p);
             updateParticle(p, dt);
+        }
+        for (int i=0;i<Particles.size();i++){
+            for (int j=i+1;j<Particles.size();j++){
+                resolvePair(Particles[i],Particles[j]);
+            }
         }
         BeginDrawing();
             ClearBackground(RAYWHITE);
