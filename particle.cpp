@@ -6,6 +6,12 @@ void drawParticle(const Particle& p){
 }
 void updateParticle(Particle& p, float dt){
     p.vy += (p.g)*dt;
+    float maxSpeed = 1200.0f;
+    float speed = std::sqrt(p.vx * p.vx + p.vy * p.vy);
+    if (speed > maxSpeed) {
+        p.vx = (p.vx / speed) * maxSpeed;
+        p.vy = (p.vy / speed) * maxSpeed;
+    }
     p.x += (p.vx)*dt;
     p.y += (p.vy)*dt;
     if (p.y + p.rad > screenHeight){

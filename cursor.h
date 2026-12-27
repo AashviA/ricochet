@@ -1,5 +1,6 @@
 #pragma once
 #include <raylib.h>
+#include "particle.h"
 class Cursor{
     private:
         Vector2 pos;
@@ -12,4 +13,5 @@ class Cursor{
         };
         void update();
         void draw() const;
+        void blackHole(Particle& p, float dt);
 };

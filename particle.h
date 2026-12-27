@@ -16,6 +16,8 @@ struct Particle{
                   static_cast<unsigned char>(GetRandomValue(0, 255)),
                   255};
     int m{rad*rad};
+    float ax;
+    float ay;
 };
 
 void drawParticle(const Particle& p);

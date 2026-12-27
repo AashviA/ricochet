@@ -12,7 +12,7 @@ int main(){
     
     while (!WindowShouldClose()){ // Detect window close button or ESC key
         cursor.update();
-        float dt = GetFrameTime();
+        const float dt = 1.0f / 60.0f;
         Vector2 mousePos = GetMousePosition();
         if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
             Particle p;
@@ -27,6 +27,7 @@ int main(){
             }
         }
         for (Particle& p : Particles){
+                cursor.blackHole(p, dt);
                 updateParticle(p, dt);
             }
         for (int i=0;i<Particles.size();i++){
@@ -36,6 +37,7 @@ int main(){
         }
         BeginDrawing();
             ClearBackground(RAYWHITE);
+            cursor.draw();
             for (Particle& p : Particles){
                 drawParticle(p);
             }
